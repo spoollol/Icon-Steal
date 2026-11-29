@@ -1,5 +1,5 @@
 {
-	"geode": "6.0.0-alpha.2",
+	"geode": "6.0.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -12,7 +12,7 @@
 	"developer": "Hbg1010",
 	"description": "Copy other players icons!",
 	"dependencies": {
-		"geode.node-ids": ">=v1.23.0"
+		"geode.node-ids": ">=v1.24.0"
 		
 	},
 	"links": {
