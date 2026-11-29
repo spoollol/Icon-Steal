@@ -20,7 +20,7 @@ class $modify(copyIcons, ProfilePage) {
 		if (m_ownProfile && !Mod::get()->getSettingValue<bool>("copySelf")) return;
 		if (!Mod::get()->getSettingValue<bool>("enable")) return; // if soft toggled
 
-		if(auto leftMenu = m_mainLayer->getChildByID("left-menu")) {
+		CCNode* leftMenu = m_mainLayer->getChildByID("left-menu"); if (!leftMenu) { auto winSize = CCDirector::get()->getWinSize(); auto menu = CCMenu::create(); menu->setLayout(ColumnLayout::create()->setGap(6.f)->setAxisAlignment(AxisAlignment::End)->setAxisReverse(true)); menu->setID("left-menu"_spr); menu->setPosition({(winSize.width / 2) - 197.5f, (winSize.height / 2) + 15.f}); menu->setContentSize({60, 84}); menu->setZOrder(10); m_mainLayer->addChild(menu); this->m_buttons->addObject(menu); leftMenu = menu; } {
 			
 			// copy button
 			auto cSprite = ButtonSprite::create("Copy");
@@ -43,9 +43,6 @@ class $modify(copyIcons, ProfilePage) {
 			}
 			
             leftMenu->updateLayout();
-		
-			btn->setPositionX(btn->getScaledContentWidth()/8.f + btn->getPositionX() + NODEIDSADJUSTMENT);
-			if (auto btn2 = leftMenu->getChildByID("CopyPlus-icons"_spr)) btn2->setPositionX(btn->getPositionX());
         }
 	}
 
